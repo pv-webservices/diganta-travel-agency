@@ -161,6 +161,54 @@ h4 { font-size: 1rem; font-family: var(--font-body); font-weight: 600; }
 .field--pill { flex-direction: row; align-items: center; gap: 8px; background: var(--white); border-radius: 10px; padding: 0 12px; color: var(--muted); }
 .field--pill input, .field--pill select { border: 0; padding: 0.72em 0; background: transparent; box-shadow: none !important; color: var(--ink); }
 .field--pill:focus-within { box-shadow: 0 0 0 3px rgb(247 200 21 / 0.5); }
+/* Themed dropdown (src/lib/select.js). Native select is kept for the form value only. */
+.tsel { position: relative; display: block; width: 100%; min-width: 0; }
+.tsel__native { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.tsel__btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+  padding: 0.8em 1em; border: 1.5px solid var(--line); border-radius: 10px; background: var(--white);
+  font-size: 0.92rem; font-weight: 400; line-height: 1.35; color: var(--ink); text-align: left; cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.tsel__btn:hover { border-color: #cfd9c8; }
+.tsel__btn:focus-visible, .tsel.is-open .tsel__btn { outline: none; border-color: var(--green-600); box-shadow: 0 0 0 3px rgb(29 116 66 / 0.15); }
+.tsel__btn.is-placeholder .tsel__value { color: var(--muted); }
+.tsel__value { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tsel__chev {
+  flex: none; width: 18px; height: 18px; padding: 2px; border-radius: 50%; background: var(--mint);
+  fill: none; stroke: var(--green-700); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform 0.25s var(--ease), background-color 0.2s;
+}
+.tsel.is-open .tsel__chev { transform: rotate(180deg); background: var(--sun); }
+.tsel:has([aria-invalid='true']) .tsel__btn { border-color: #c0392b; }
+
+/* Compact variants: inside pill fields and the home quote bar the field itself is the box */
+.field--pill .tsel__btn, .quote-bar__field .tsel__btn { border: 0; background: transparent; box-shadow: none !important; padding: 0.72em 0; }
+.quote-bar__field .tsel__btn { padding: 2px 0; font-size: 0.82rem; color: var(--muted); }
+.quote-bar__field .tsel__btn:not(.is-placeholder) .tsel__value { color: var(--ink); }
+
+.tsel__list {
+  position: fixed; z-index: 300; margin: 0; padding: 6px; list-style: none; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--white); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-lg);
+  font-family: var(--font-body); font-size: 0.9rem; color: var(--ink);
+  animation: tsel-in 0.18s var(--ease); transform-origin: top center;
+}
+.tsel__list.is-up { transform-origin: bottom center; }
+.tsel__list:focus { outline: none; }
+@keyframes tsel-in { from { opacity: 0; transform: translateY(-4px) scale(0.98); } }
+.tsel__opt {
+  position: relative; padding: 9px 34px 9px 12px; border-radius: 9px; cursor: pointer; line-height: 1.3;
+  transition: background-color 0.12s;
+}
+.tsel__opt.is-active { background: var(--mint); color: var(--green-800); }
+.tsel__opt[aria-selected='true'] { font-weight: 600; color: var(--green-800); }
+.tsel__opt[aria-selected='true']::after {
+  content: ''; position: absolute; right: 12px; top: 50%; width: 6px; height: 11px; margin-top: -7px;
+  border: solid var(--green-600); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.tsel__list::-webkit-scrollbar { width: 8px; }
+.tsel__list::-webkit-scrollbar-thumb { background: var(--line); border-radius: 8px; border: 2px solid var(--white); }
+
 .form-note { font-size: 0.82rem; min-height: 1.2em; margin: 0; }
 .form-note.is-error { color: #ffb4a8; }
 

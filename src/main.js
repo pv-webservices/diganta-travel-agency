@@ -5,6 +5,7 @@ import './styles/components.css';
 import './styles/ferry.css';
 
 import { CONTACT, whatsappUrl, DEFAULT_WA_MESSAGE } from './config.js';
+import { initThemedSelects } from './lib/select.js';
 
 document.documentElement.classList.add('js');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -174,6 +175,7 @@ initContactLinks();
 markActiveNav();
 initHeader();
 fillMonthOptions();
+initThemedSelects();
 initWhatsAppForms();
 
 // Page scripts render content first, then these pick up the new nodes.
