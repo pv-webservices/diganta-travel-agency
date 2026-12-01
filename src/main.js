@@ -10,13 +10,14 @@ import { initThemedSelects } from './lib/select.js';
 document.documentElement.classList.add('js');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Rewires every phone / WhatsApp / email / Instagram link from config.js. */
+/** Rewires every phone / WhatsApp / email / Instagram / Facebook link from config.js. */
 function initContactLinks() {
   document.querySelectorAll('[data-tel]').forEach((a) => { a.href = `tel:${CONTACT.phoneTel}`; });
   document.querySelectorAll('[data-phone-text]').forEach((el) => { el.textContent = CONTACT.phoneDisplay; });
   document.querySelectorAll('[data-mail]').forEach((a) => { a.href = `mailto:${CONTACT.email}`; });
   document.querySelectorAll('[data-mail-text]').forEach((el) => { el.textContent = CONTACT.email; });
   document.querySelectorAll('[data-ig]').forEach((a) => { a.href = CONTACT.instagram; });
+  document.querySelectorAll('[data-fb]').forEach((a) => { a.href = CONTACT.facebook; });
   document.querySelectorAll('[data-wa]').forEach((a) => {
     a.href = whatsappUrl(a.dataset.wa || DEFAULT_WA_MESSAGE);
   });

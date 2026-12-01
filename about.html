@@ -5,7 +5,7 @@
   <title>About Diganta Travels · Local Andaman Tour Operator Since 17 Years</title>
   <meta name="description" content="Diganta Travels Pvt. Ltd. is a locally based Andaman travel company in Sri Vijaya Puram with 17 years of experience, a 5.0★ Google rating and a team that is open 24 hours." />
   <meta property="og:title" content="About Diganta Travels" />
-  <script type="module" src="/src/pages/page.js"></script>
+  <script type="module" src="/src/pages/about.js"></script>
 </head>
 <body data-page="about">
   <!-- @include header -->
@@ -64,19 +64,34 @@
       </div>
     </section>
 
-    <section class="section">
+    <section class="section--tight">
       <div class="container">
         <div class="section-head section-head--split">
-          <div><span class="eyebrow">In their words</span><h2>What travellers <em>say</em></h2></div>
-          <a class="btn btn--outline" href="https://www.google.com/maps/search/?api=1&amp;query=Diganta+Travels+Sri+Vijaya+Puram" target="_blank" rel="noopener">Read Google Reviews <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <div data-reveal>
+            <span class="eyebrow">Visit us</span>
+            <h2>Our office in <em>Sri Vijaya Puram</em></h2>
+            <p>Drop in at Babu Lane, Mohanpura — tickets, itineraries and a cup of tea, any hour of the day.</p>
+          </div>
+          <a class="btn btn--outline" href="/gallery.html?cat=office" data-reveal>Office Photos <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="reviews" style="margin-top:0">
-          <div class="reviews__score"><strong>5.0</strong><span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span><small>1,143 Google reviews</small></div>
-          <blockquote>“The hotels we stayed in, the food, car service and cruise service was good.”<cite>Google review</cite></blockquote>
-          <blockquote>“Well staff behaviour, good quality rooms.”<cite>Google review</cite></blockquote>
-          <blockquote>“Pantry service is great. Food was healthy and tasty — best at the price.”<cite>Google review</cite></blockquote>
+        <div class="office-strip">
+          <img src="/media/img/guests/g-029-sm.webp" alt="Entrance of the Diganta Travels office" loading="lazy" data-reveal />
+          <img src="/media/img/guests/g-012-sm.webp" alt="Diganta Travels signboard at the office" loading="lazy" data-reveal style="--d:.06s" />
+          <img src="/media/img/guests/g-026-sm.webp" alt="Front desk at the Diganta Travels office" loading="lazy" data-reveal style="--d:.12s" />
         </div>
       </div>
+    </section>
+
+    <section class="section review-wall" aria-labelledby="reviews-title">
+      <div class="container review-wall__head">
+        <div data-reveal>
+          <span class="eyebrow">In their words</span>
+          <h2 id="reviews-title">What travellers <em>say</em></h2>
+          <p>5★ Google reviews from Diganta travellers. Hover to pause, or open a card to read it in full.</p>
+        </div>
+        <div data-review-summary data-reveal></div>
+      </div>
+      <div data-review-wall></div>
     </section>
   </main>
   <!-- @include footer -->

@@ -15,7 +15,7 @@
     "name": "Diganta Travels Pvt. Ltd.",
     "image": "/media/img/logo.png",
     "telephone": "+91-8001661774",
-    "email": "info@digantatravels.in",
+    "email": "support@digantatravels.com",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Katchal Inn Hotel, Babu Lane, Mohanpura",
@@ -27,7 +27,7 @@
     "geo": { "@type": "GeoCoordinates", "latitude": 11.6681, "longitude": 92.7378 },
     "openingHours": "Mo-Su 00:00-23:59",
     "aggregateRating": { "@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": "1143" },
-    "sameAs": ["https://www.instagram.com/andamandiganta/"]
+    "sameAs": ["https://www.instagram.com/andamandiganta/", "https://www.facebook.com/andaman.diganta"]
   }
   </script>
   <script type="module" src="/src/pages/home.js"></script>
@@ -254,16 +254,34 @@
           <a href="/gallery.html" class="postcard" data-reveal style="--d:.24s"><span class="postcard__photo"><img src="/media/img/photo-6-sm.webp" alt="Empty white beach and turquoise sea under a blue sky" loading="lazy" /></span><span class="postcard__cap">Neil Island blues</span></a>
         </div>
       </div>
-      <div class="container reviews" data-reveal>
-        <div class="reviews__score">
-          <strong>5.0</strong>
-          <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-          <small>1,143 Google reviews</small>
+    </section>
+
+    <!-- ================= HAPPY CUSTOMERS ================= -->
+    <section class="section section--sand happy" aria-labelledby="happy-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div data-reveal>
+            <span class="eyebrow">Happy customers</span>
+            <h2 id="happy-title">Smiles we’ve <em class="swoosh">brought home</em></h2>
+            <p>Real photos and clips shared by Diganta travellers — airport welcomes, ferry selfies, sea walks and sunsets across the islands.</p>
+          </div>
+          <a class="btn btn--outline" href="/gallery.html?cat=guests" data-reveal>See All Traveller Moments <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
-        <blockquote><span class="stars" aria-hidden="true">★★★★★</span><p>“The hotels we stayed in, the food, car service and cruise service was good.”</p><cite><span class="reviews__g" aria-hidden="true">G</span>Verified Google review</cite></blockquote>
-        <blockquote><span class="stars" aria-hidden="true">★★★★★</span><p>“Well staff behaviour, good quality rooms.”</p><cite><span class="reviews__g" aria-hidden="true">G</span>Verified Google review</cite></blockquote>
-        <blockquote><span class="stars" aria-hidden="true">★★★★★</span><p>“Pantry service is great. Food was healthy and tasty — best at the price.”</p><cite><span class="reviews__g" aria-hidden="true">G</span>Verified Google review</cite></blockquote>
+        <div class="happy__grid" data-happy-grid></div>
       </div>
+    </section>
+
+    <!-- ================= GOOGLE REVIEWS ================= -->
+    <section class="section review-wall" aria-labelledby="reviews-title">
+      <div class="container review-wall__head">
+        <div data-reveal>
+          <span class="eyebrow">Google reviews</span>
+          <h2 id="reviews-title">Loved by travellers, <em class="swoosh">in their words</em></h2>
+          <p>Every review below is a 5★ Google review from a Diganta traveller. Hover to pause, or open a card to read it in full.</p>
+        </div>
+        <div data-review-summary data-reveal></div>
+      </div>
+      <div data-review-wall></div>
     </section>
   </main>
 

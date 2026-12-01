@@ -104,6 +104,7 @@ h4 { font-size: 1rem; font-family: var(--font-body); font-weight: 600; }
 .section--mint { background: var(--mint); }
 .section--white { background: var(--white); }
 
+.stars { color: var(--sun); letter-spacing: 2px; }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 0.5em;
   font-size: 0.78rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
