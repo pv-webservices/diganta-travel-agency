@@ -35,6 +35,28 @@ export function isolate(overlay, on) {
   document.body.style.overflow = on ? 'hidden' : '';
 }
 
+/**
+ * Sets this page's canonical URL (and og:url) — for pages addressed by ?id=,
+ * whose canonical depends on which item is shown.
+ * @param {string} url absolute URL
+ */
+export function setCanonical(url) {
+  const head = document.head;
+  const link = head.querySelector('link[rel="canonical"]') ?? head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' }));
+  link.href = url;
+  const og = head.querySelector('meta[property="og:url"]') ?? head.appendChild(Object.assign(document.createElement('meta'), { content: '' }));
+  og.setAttribute('property', 'og:url');
+  og.setAttribute('content', url);
+}
+
+/** Keeps a "not found" detail page out of search results. */
+export function setNoIndex() {
+  const meta = document.createElement('meta');
+  meta.name = 'robots';
+  meta.content = 'noindex';
+  document.head.appendChild(meta);
+}
+
 /** Marks the current page in the main nav and the mobile drawer. */
 function markActiveNav() {
   const page = document.body.dataset.page;

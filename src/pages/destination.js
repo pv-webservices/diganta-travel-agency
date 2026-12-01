@@ -1,4 +1,6 @@
 import './page.js';
+import { setCanonical, setNoIndex } from '../main.js';
+import { SITE_URL } from '../config.js';
 import { DESTINATIONS, findDestination } from '../data/destinations.js';
 import { PACKAGES } from '../data/packages.js';
 import { FERRY_ROUTES } from '../data/ferries.js';
@@ -30,6 +32,7 @@ function packagesFor(d) {
 }
 
 function render(d) {
+  setCanonical(`${SITE_URL}/destination.html?id=${encodeURIComponent(d.id)}`);
   document.title = `${d.name} (${d.alias}) · Things to Do & How to Reach | Diganta Travels`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${d.name}, ${d.alias}: ${d.intro.slice(0, 140)}…`);
   const hero = $('[data-d-hero]');
@@ -77,6 +80,7 @@ function render(d) {
 }
 
 function renderNotFound() {
+  setNoIndex();
   $('[data-d-title]').textContent = 'Destination not found';
   $('[data-d-tagline]').textContent = 'Pick an island below or browse every destination.';
   $('[data-d-body]').innerHTML = `<div class="not-found" style="grid-column:1/-1"><a class="btn" href="/destinations.html">All destinations ${icon('arrow')}</a></div>`;

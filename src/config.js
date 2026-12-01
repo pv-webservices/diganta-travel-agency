@@ -1,6 +1,9 @@
 // Business contact details — taken from the Diganta Travels Google Business Profile.
 // Update here and every call / WhatsApp / email link on the site follows
 // (elements carrying data-tel, data-wa, data-mail are rewired at runtime).
+/** Live site address — used for canonical links and the sitemap. No trailing slash. */
+export const SITE_URL = 'https://digantatravels.com';
+
 export const CONTACT = Object.freeze({
   company: 'Diganta Travels Pvt. Ltd.',
   phoneDisplay: '+91 80016 61774',

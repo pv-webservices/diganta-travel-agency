@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { seo } from './vite-plugins/seo.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const partialsDir = resolve(root, 'src/partials');
@@ -37,7 +38,7 @@ function htmlPartials() {
 }
 
 export default defineConfig({
-  plugins: [htmlPartials()],
+  plugins: [htmlPartials(), seo(Object.keys(pages))],
   build: {
     rollupOptions: { input: pages },
   },

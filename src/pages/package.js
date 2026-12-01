@@ -1,4 +1,6 @@
 import './page.js';
+import { setCanonical, setNoIndex } from '../main.js';
+import { SITE_URL } from '../config.js';
 import { PACKAGES, findPackage } from '../data/packages.js';
 import { packageCard, esc, icon } from '../lib/render.js';
 
@@ -7,6 +9,7 @@ const id = new URLSearchParams(window.location.search).get('id');
 const pkg = findPackage(id) ?? null;
 
 function renderNotFound() {
+  setNoIndex();
   $('[data-pkg-title]').textContent = 'Package not found';
   $('[data-pkg-summary]').textContent = 'This itinerary may have been renamed. Browse all our Andaman packages instead.';
   $('[data-pkg-body]').innerHTML = `
@@ -30,6 +33,7 @@ const dayHtml = (d, i) => `
   </details>`;
 
 function renderPackage(p) {
+  setCanonical(`${SITE_URL}/package.html?id=${encodeURIComponent(p.id)}`);
   document.title = `${p.title} · ${p.duration} Andaman Itinerary | Diganta Travels`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${p.title} (${p.duration}): ${p.summary} Day-by-day itinerary by Diganta Travels.`);
 
