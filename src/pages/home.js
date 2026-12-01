@@ -1,5 +1,4 @@
 import '../main.js';
-import '../styles/home.css';
 
 import { PACKAGES } from '../data/packages.js';
 import { findDestination } from '../data/destinations.js';

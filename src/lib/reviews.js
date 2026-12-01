@@ -1,6 +1,5 @@
 // Scrolling "wall" of Google reviews: two rows drifting in opposite directions.
 // Long reviews are clamped on the card; "Read full review" opens them in a dialog.
-import '../styles/reviews.css';
 import { REVIEWS } from '../data/reviews.js';
 import { CONTACT } from '../config.js';
 import { esc, icon } from './render.js';

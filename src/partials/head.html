@@ -1,6 +1,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0a3a24" />
+  <!-- Set before first paint: scroll-reveal content starts hidden instead of showing, vanishing, then fading in. -->
+  <script>document.documentElement.classList.add('js');</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Diganta Travels" />
@@ -8,3 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,500..800;1,500..800&family=Figtree:wght@400..700&display=swap" rel="stylesheet" />
+  <!-- Stylesheets are linked (not imported from JS) so they block first paint: no unstyled flash while loading. -->
+  <link rel="stylesheet" href="/src/styles/base.css" />
+  <link rel="stylesheet" href="/src/styles/layout.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/ferry.css" />

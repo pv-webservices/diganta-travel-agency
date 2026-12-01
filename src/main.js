@@ -1,13 +1,10 @@
 // Shared behaviour for every page. Page entry files import this first.
-import './styles/base.css';
-import './styles/layout.css';
-import './styles/components.css';
-import './styles/ferry.css';
+// Stylesheets are <link>ed in src/partials/head.html and each page, not imported here.
 
 import { CONTACT, whatsappUrl, DEFAULT_WA_MESSAGE } from './config.js';
 import { initThemedSelects } from './lib/select.js';
 
-document.documentElement.classList.add('js');
+document.documentElement.classList.add('js'); // also set inline in head.html; kept as a fallback
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Rewires every phone / WhatsApp / email / Instagram / Facebook link from config.js. */
