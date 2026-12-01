@@ -307,9 +307,9 @@
   .why__features { grid-template-columns: 1fr 1fr; gap: 10px; }
   .why__features .feature { flex-direction: column; gap: 8px; padding: 14px; }
 
-  .steps { display: flex; overflow-x: auto; gap: 4px; margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) 12px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .steps { display: flex; overflow-x: auto; gap: 4px; margin-inline: calc(var(--gutter) * -1); padding: 16px var(--gutter) 12px; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .steps::-webkit-scrollbar { display: none; }
-  .steps::before { display: block; left: 40px; right: auto; width: calc(7 * 104px); }
+  .steps::before { display: block; top: 46px; left: 40px; right: auto; width: calc(7 * 104px); } /* 16px padding + half the 60px circle */
   .steps li { flex: 0 0 100px; scroll-snap-align: start; }
 
 }
