@@ -65,7 +65,7 @@ export function ferryMapSvg() {
   const ferry = reducedMotion() ? '' : `
     <g class="fm-ferry">
       <circle r="9" fill="#fff"/>
-      <path d="M-5 1h10l-2 3.5h-6z M-3 1v-3h5v3 M-0.5 -2v-2.5" fill="none" stroke="#0a3a24" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M-5 1h10l-2 3.5h-6z M-3 1v-3h5v3 M-0.5 -2v-2.5" fill="none" stroke="#0b245c" stroke-width="1.4" stroke-linejoin="round"/>
       <animateMotion dur="16s" repeatCount="indefinite" path="${CRUISE_LOOP}"/>
     </g>`;
   return `
@@ -73,7 +73,7 @@ export function ferryMapSvg() {
     <title id="fm-title">Andaman Islands route map: cruises between Sri Vijaya Puram, Swaraj Dweep and Shaheed Dweep; boats to Ross Island, North Bay and Barren Island; road north to Baratang, Rangat and Diglipur.</title>
     <defs>
       <radialGradient id="fm-sea" cx="55%" cy="55%" r="75%">
-        <stop offset="0" stop-color="#14a3a6"/><stop offset=".55" stop-color="#0b6f7c"/><stop offset="1" stop-color="#073f4b"/>
+        <stop offset="0" stop-color="#2a8fd6"/><stop offset=".55" stop-color="#155ea8"/><stop offset="1" stop-color="#0b2f6b"/>
       </radialGradient>
       <linearGradient id="fm-land" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0" stop-color="#7cc46a"/><stop offset="1" stop-color="#2e7d3d"/>

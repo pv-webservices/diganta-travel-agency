@@ -44,7 +44,7 @@
 .rv-card__head { display: flex; align-items: center; gap: 12px; }
 .rv-card__avatar {
   width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center;
-  background: hsl(var(--h) 55% 38%); color: var(--white); font-weight: 700; font-size: 0.95rem;
+  background: hsl(var(--h) 55% 31%); color: var(--white); font-weight: 700; font-size: 0.95rem;
 }
 .rv-card__who { display: grid; line-height: 1.3; min-width: 0; }
 .rv-card__who strong { color: var(--ink); font-size: 0.95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -59,7 +59,7 @@
 .rv-card__more {
   align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-top: auto;
   padding: 4px 0; border: 0; background: none; font: inherit; font-size: 0.82rem; font-weight: 700;
-  color: var(--green-700); cursor: pointer;
+  color: var(--navy-700); cursor: pointer;
 }
 .rv-card__more:hover { color: var(--sea); }
 
@@ -67,7 +67,7 @@
   width: min(620px, calc(100vw - 32px)); max-height: min(80vh, 720px); padding: 30px 30px 26px;
   border: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); color: var(--body);
 }
-.rv-dialog::backdrop { background: rgb(6 43 26 / 0.6); backdrop-filter: blur(3px); }
+.rv-dialog::backdrop { background: rgb(6 21 56 / 0.6); backdrop-filter: blur(3px); }
 .rv-dialog .rv-card__head { margin-bottom: 10px; padding-right: 40px; }
 .rv-dialog .stars { display: block; margin-bottom: 12px; }
 .rv-dialog__text p { margin: 0 0 12px; }
@@ -75,7 +75,7 @@
   position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%;
   display: grid; place-items: center; border: 1px solid var(--line); background: var(--white); cursor: pointer;
 }
-.rv-dialog__close:hover { background: var(--mint); }
+.rv-dialog__close:hover { background: var(--sky); }
 
 @media (max-width: 640px) {
   .rv-card { width: 280px; padding: 18px; }
